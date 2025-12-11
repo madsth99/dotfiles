@@ -1,0 +1,16 @@
+.DS_Store
+
+# Claude local files
+.claude/.anthropic
+.claude/ide
+.claude/projects
+.claude/shell-snapshots
+.claude/statsig
+.claude/todos
+.claude/debug
+.claude/file-history
+.claude/plugins
+.claude/plans
+.claude/session-env
+.claude/history.jsonl
+

@@ -1,0 +1,68 @@
+[user]
+	name = Mads Harsem
+	email = mads.harsem@gmail.com
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBd4RtnegtmwxmrpLCIotWtXmiDHqy9LmIS++VJj/gL git signing key
+[gpg]
+	format = ssh
+[commit]
+	gpgSign = true
+    template = ~/.config/git/template
+[init]
+	defaultBranch = main
+[push]
+    default = current
+    autoSetupRemote = true
+    followTags = true
+[pull]
+    default = current
+	rebase = true
+[rebase]
+    autoStash = true
+    missingCommitsCheck = warn
+[branch]
+    sort = -committerdate
+[column]
+	ui = auto
+    color = always
+[pager]
+    branch = false
+[core]
+    compression = 9
+    whitespace = error
+    preloadIndex = true
+	editor = code --wait
+[advice]
+    addEmptyPathspecs = false
+    pushNonFastForward = false
+    statusHints = false
+[log]
+    abbrevCommit = true
+    graphColors = blue,yellow,cyan,magenta,green,red
+[status]
+    showBranch = true
+    showStash = true
+    showUntrackedFiles = all
+[diff]
+    context = 3
+    renames = copies
+    interHunkContext = 10
+[interactive]
+    singleKey = true
+[rerere]
+    autoUpdate = true
+    enable = true
+[color "decorate"]
+    HEAD = red
+    branch = blue
+    tag = yellow
+    remoteBranch = magenta
+[color "branch"]
+    current = magenta
+    local = default
+    remote = yellow
+    upstream = green
+    plain = blue
+[url "git@github.com:madsth99/"]
+    insteadOf = "mh:"
+[url "git@github.com:intility/"]
+    insteadOf = "it:"
