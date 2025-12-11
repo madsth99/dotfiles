@@ -1,3 +1,10 @@
+# Deno setup
+if [[ ":$FPATH:" != *":/Users/madsharsem/.zsh/completions:"* ]]; then export FPATH="/Users/madsharsem/.zsh/completions:$FPATH"; fi
+. "/Users/madsharsem/.deno/env"
+
+# Mise (optional - uncomment if needed)
+# eval "$(/Users/madsharsem/.local/bin/mise activate zsh)"
+
 # Aliases
 
 ## Git
