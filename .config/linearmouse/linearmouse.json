@@ -1,30 +1,38 @@
 {
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.10.0",
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.10.2",
   "schemes" : [
     {
       "buttons" : {
         "universalBackForward" : true
       },
-      "_scrolling_disabled" : {
-        "distance" : {
-          "vertical" : "36px",
-          "horizontal" : "0px"
-        },
-        "acceleration" : 1,
-        "speed" : 0
-      },
       "if" : {
         "device" : {
-          "productID" : "0xc52b",
-          "vendorID" : "0x46d",
           "category" : "mouse",
-          "productName" : "USB Receiver"
+          "productID" : "0xc52b",
+          "productName" : "USB Receiver",
+          "vendorID" : "0x46d"
         }
       },
       "pointer" : {
-        "speed" : 0.0689655172413792768,
         "acceleration" : 1.25,
-        "disableAcceleration" : true
+        "disableAcceleration" : true,
+        "speed" : 0.0689655172413792768
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xb032",
+          "productName" : "Logi M650 L B",
+          "serialNumber" : "3985A22B",
+          "vendorID" : "0x46d"
+        }
+      },
+      "scrolling" : {
+        "reverse" : {
+          "vertical" : false
+        }
       }
     }
   ]
