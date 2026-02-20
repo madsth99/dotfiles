@@ -21,10 +21,7 @@ cd $HOME/dotfiles
 stow --adopt .
 
 # Clone repository to dotfiles directory
-cd $HOME
-mkdir dotfiles
-cd dotfiles
-git clone git@github.com:madsth99/dotfiles.git
+git clone git@github.com:madsth99/dotfiles.git ~/dotfiles
 ```
 
 ## Claude Code Configuration

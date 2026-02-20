@@ -1,6 +1,6 @@
 # Deno setup
-if [[ ":$FPATH:" != *":/Users/madsharsem/.zsh/completions:"* ]]; then export FPATH="/Users/madsharsem/.zsh/completions:$FPATH"; fi
-. "/Users/madsharsem/.deno/env"
+if [[ ":$FPATH:" != *":$HOME/.zsh/completions:"* ]]; then export FPATH="$HOME/.zsh/completions:$FPATH"; fi
+. "$HOME/.deno/env"
 
 # Mise (optional - uncomment if needed)
 # eval "$(/Users/madsharsem/.local/bin/mise activate zsh)"
@@ -28,7 +28,7 @@ alias c='clear'
 alias code='code .'
 
 # Load Oh My Posh
-eval "$(oh-my-posh init zsh --config $HOME/.config/ohmyposh/theme.toml)"
+eval "$(oh-my-posh init zsh --config "$HOME/.config/ohmyposh/theme.toml")"
 
 # Set dir to store zinit and plugins
 export ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
@@ -80,7 +80,7 @@ if [[ "$CLAUDECODE" != "1" ]]; then
     eval "$(zoxide init --cmd cd zsh)"
 fi
 
-source <(echo 'export PATH="$HOME/.asdf/shims:$PATH"')
+export PATH="$HOME/.asdf/shims:$PATH"
 
 export DOTNET_ROOT="$(asdf where dotnet 2>/dev/null || echo "$HOME/.asdf/installs/dotnet/$(ls -t $HOME/.asdf/installs/dotnet 2>/dev/null | head -n1)")"
 export PATH="$PATH:$DOTNET_ROOT"
@@ -90,5 +90,4 @@ export PATH="$PATH:$HOME/.dotnet/tools"
 export FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT=1
 
 # SSH Agent
-eval "$(ssh-agent -s)" > /dev/null
-ssh-add --apple-use-keychain ~/.ssh/git_signing_key
+ssh-add --apple-use-keychain ~/.ssh/git_signing_key 2>/dev/null

@@ -5,7 +5,7 @@
       "buttons" : {
         "universalBackForward" : true
       },
-      "scrolling" : {
+      "_scrolling_disabled" : {
         "distance" : {
           "vertical" : "36px",
           "horizontal" : "0px"
