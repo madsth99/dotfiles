@@ -51,6 +51,9 @@ This file provides guidance to Claude Code when working in this environment.
 - Use logs for debugging complex problems
 - If error is easy to spot, just fix and test
 
+**Commits**
+- Use conventional commits with the appropriate gitmoji (e.g. `feat: ✨ add monitoring endpoint`, `fix: 🐛 resolve null reference`)
+
 **CI/CD Preferences**
 - Git workflows should be concise and split into jobs
 - Workflows should only run when changes could affect their outcome
