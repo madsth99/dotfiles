@@ -1,2 +1,4 @@
 # Main git config lives in ~/.config/git/config
 # This file only exists for tools that expect ~/.gitconfig
+[core]
+	excludesFile = /Users/madsharsem/.gitignore_global

@@ -85,6 +85,7 @@ Key aliases available in the shell:
 - `gc` → `git commit`
 - `gp` → `git push`
 - `gu` → `git pull`
+- `gf` → `git fetch`
 - `gl` → `git log --graph --all --pretty` (visual log)
 
 ## File Management
