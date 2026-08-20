@@ -2,8 +2,8 @@
 if [[ ":$FPATH:" != *":$HOME/.zsh/completions:"* ]]; then export FPATH="$HOME/.zsh/completions:$FPATH"; fi
 . "$HOME/.deno/env"
 
-# Mise (optional - uncomment if needed)
-# eval "$(/Users/madsharsem/.local/bin/mise activate zsh)"
+# Mise
+eval "$(/Users/madsharsem/.local/bin/mise activate zsh)"
 
 # Aliases
 
@@ -16,6 +16,7 @@ alias gd='git diff --output-indicator-new=" " --output-indicator-old=" "'
 alias gc='git commit'
 alias gp='git push'
 alias gu='git pull'
+alias gf='git fetch'
 alias gl='git log --graph --all --pretty=format:"%C(magenta)%h %C(white) %an  %ar%C(blue)  %D%n%s%n"'
 alias gb='git branch'
 alias gn='git checkout -b'
@@ -26,6 +27,48 @@ alias gcl='git clone'
 alias ls='ls --color'
 alias c='clear'
 alias code='code .'
+
+## Git Worktrees
+wt() {
+    local root
+    root=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || { echo "Not in a git repo"; return 1; }
+    root="${root%/.git}"
+
+    local worktrees="$root/.worktrees"
+
+    if [[ "$1" == "-b" ]]; then
+        local branch="$2"
+        local name="${branch##*/}"
+        if [[ -z "$branch" ]]; then echo "Usage: wt -b <branch-name>"; return 1; fi
+        git worktree add "$worktrees/$name" -b "$branch" && cd "$worktrees/$name"
+    else
+        local branch="$1"
+        local name="${branch##*/}"
+        if [[ -z "$branch" ]]; then
+            echo "Usage: wt <branch> | wt -b <new-branch>"
+            echo "\nActive worktrees:"
+            git worktree list
+            return 0
+        fi
+        if [[ -d "$worktrees/$name" ]]; then
+            cd "$worktrees/$name"
+        else
+            git worktree add "$worktrees/$name" "$branch" && cd "$worktrees/$name"
+        fi
+    fi
+}
+
+wt-rm() {
+    local root
+    root=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || { echo "Not in a git repo"; return 1; }
+    root="${root%/.git}"
+
+    local name="${1##*/}"
+    if [[ -z "$name" ]]; then echo "Usage: wt-rm <branch>"; return 1; fi
+
+    cd "$root"
+    git worktree remove "$root/.worktrees/$name"
+}
 
 # Load Oh My Posh
 eval "$(oh-my-posh init zsh --config "$HOME/.config/ohmyposh/theme.toml")"
@@ -80,14 +123,24 @@ if [[ "$CLAUDECODE" != "1" ]]; then
     eval "$(zoxide init --cmd cd zsh)"
 fi
 
-export PATH="$HOME/.asdf/shims:$PATH"
-
-export DOTNET_ROOT="$(asdf where dotnet 2>/dev/null || echo "$HOME/.asdf/installs/dotnet/$(ls -t $HOME/.asdf/installs/dotnet 2>/dev/null | head -n1)")"
+export DOTNET_ROOT="$(mise where dotnet 2>/dev/null)"
 export PATH="$PATH:$DOTNET_ROOT"
 export PATH="$PATH:$HOME/.dotnet/tools"
 
 # Opt out of Azure Functions telemetry
 export FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT=1
 
+# direnv hook
+eval "$(direnv hook zsh)"
+
 # SSH Agent
 ssh-add --apple-use-keychain ~/.ssh/git_signing_key 2>/dev/null
+
+eval "$(/Users/madsharsem/.local/bin/mise activate zsh)" # added by https://mise.run/zsh
+source /Users/madsharsem/.safe-chain/scripts/init-posix.sh # Safe-chain Zsh initialization script
+
+# sentry
+fpath=("/Users/madsharsem/.local/share/zsh/site-functions" $fpath)
+
+# Local secrets (not in dotfiles repo)
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
