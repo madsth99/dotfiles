@@ -1,17 +1,21 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "intility/glm-5-2-fp8",
+  "plugin": [
+    "@dietrichgebert/ponytail",
+    "superpowers@git+https://github.com/obra/superpowers.git"
+  ],
+  "model": "intility/glm-5-3",
   "provider": {
     "intility": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Intility AI",
       "options": {
-        "baseURL": "https://mads-deployment-1-7e5edef6-llm.ai.intility.app/v1",
+        "baseURL": "https://mads-deploy-3-f2f7c26d-llm.ai.intility.app/v1",
         "apiKey": "{env:INTILITY_API_KEY}"
       },
       "models": {
-        "glm-5-2-fp8": {
-          "name": "GLM-5.2 FP8"
+        "glm-5-3": {
+          "name": "GLM-5.3"
         }
       }
     }
