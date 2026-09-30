@@ -1,0 +1,9 @@
+# Git worktrees folder (used for parallel branch development)
+.worktrees
+
+# Claude Code local settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Local secrets
+.zshrc.local
