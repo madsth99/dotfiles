@@ -1,5 +1,4 @@
 {
-  "includeCoAuthoredBy": false,
   "permissions": {
     "allow": [
       "Read",
@@ -54,37 +53,42 @@
       "Bash(command:*)"
     ],
     "deny": [
-      "Bash(sudo:*)",
-      "Bash(su:*)",
-      "Bash(reboot:*)",
-      "Bash(shutdown:*)",
-      "Bash(halt:*)",
-      "Bash(init:*)",
       "Bash(dd:*)",
       "Bash(fdisk:*)",
-      "Bash(mkfs:*)",
       "Bash(format:*)",
-      "Bash(git push:*)",
       "Bash(git push *)",
-      "Edit(**/.env*)",
-      "Edit(**/*key*)",
-      "Edit(**/*secret*)",
-      "Edit(**/*password*)",
-      "Edit(**/*token*)",
-      "Edit(**/.ssh/**)",
-      "Edit(**/.aws/**)",
-      "Edit(**/id_rsa)",
-      "Edit(**/id_ed25519)",
-      "Edit(**/*.pem)",
-      "Edit(**/*.p12)",
-      "Edit(**/*.pfx)",
-      "Edit(**/*.crt)",
+      "Bash(git push:*)",
+      "Bash(git worktree add *)",
+      "Bash(git worktree remove *)",
+      "Bash(halt:*)",
+      "Bash(init:*)",
+      "Bash(mkfs:*)",
+      "Bash(reboot:*)",
+      "Bash(shutdown:*)",
+      "Bash(su:*)",
+      "Bash(sudo:*)",
+      "Bash(wt *)",
+      "Bash(wt-rm *)",
       "Edit(**/*.cert)",
+      "Edit(**/*.crt)",
       "Edit(**/*.csr)",
-      "Edit(**/shadow)",
-      "Edit(**/passwd)",
+      "Edit(**/*.p12)",
+      "Edit(**/*.pem)",
+      "Edit(**/*.pfx)",
+      "Edit(**/*key*)",
+      "Edit(**/*password*)",
+      "Edit(**/*secret*)",
+      "Edit(**/*token*)",
+      "Edit(**/.aws/**)",
+      "Edit(**/.env*)",
+      "Edit(**/.ssh/**)",
       "Edit(**/group)",
-      "Edit(**/hosts)"
+      "Edit(**/hosts)",
+      "Edit(**/id_ed25519)",
+      "Edit(**/id_rsa)",
+      "Edit(**/passwd)",
+      "Edit(**/shadow)",
+      "EnterWorktree"
     ],
     "defaultMode": "auto"
   },
@@ -144,5 +148,9 @@
   },
   "tui": "fullscreen",
   "theme": "dark-daltonized",
-  "verbose": false
+  "verbose": false,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  }
 }
