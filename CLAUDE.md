@@ -35,3 +35,5 @@ When adding new dotfiles or Claude Code configurations:
 2. Remove the original file from `$HOME` after copying to dotfiles directory
 3. Use `stow --adopt .` to create symlinks
 4. Claude Code files in `.claude/` will be automatically available after symlinking
+
+Claude Code settings are NOT stowed (see `.stow-local-ignore`): Claude Code replaces symlinks when it saves settings. `.claude/settings.baseline.json` is a manual snapshot; refresh it with `cp ~/.claude/settings.json ~/dotfiles/.claude/settings.baseline.json`, and on a new machine copy it the other way.

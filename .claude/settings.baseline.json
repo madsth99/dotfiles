@@ -67,57 +67,39 @@
       "Bash(git push:*)",
       "Bash(git push *)",
       "Edit(**/.env*)",
-      "Write(**/.env*)",
       "Edit(**/*key*)",
-      "Write(**/*key*)",
       "Edit(**/*secret*)",
-      "Write(**/*secret*)",
       "Edit(**/*password*)",
-      "Write(**/*password*)",
       "Edit(**/*token*)",
-      "Write(**/*token*)",
       "Edit(**/.ssh/**)",
-      "Write(**/.ssh/**)",
       "Edit(**/.aws/**)",
-      "Write(**/.aws/**)",
       "Edit(**/id_rsa)",
-      "Write(**/id_rsa)",
       "Edit(**/id_ed25519)",
-      "Write(**/id_ed25519)",
       "Edit(**/*.pem)",
-      "Write(**/*.pem)",
       "Edit(**/*.p12)",
-      "Write(**/*.p12)",
       "Edit(**/*.pfx)",
-      "Write(**/*.pfx)",
       "Edit(**/*.crt)",
-      "Write(**/*.crt)",
       "Edit(**/*.cert)",
-      "Write(**/*.cert)",
       "Edit(**/*.csr)",
-      "Write(**/*.csr)",
       "Edit(**/shadow)",
-      "Write(**/shadow)",
       "Edit(**/passwd)",
-      "Write(**/passwd)",
       "Edit(**/group)",
-      "Write(**/group)",
-      "Edit(**/hosts)",
-      "Write(**/hosts)"
-    ]
+      "Edit(**/hosts)"
+    ],
+    "defaultMode": "auto"
   },
-  "model": "claude-fable-5[1m]",
+  "model": "opus",
   "statusLine": {
     "type": "command",
     "command": "bash $HOME/.claude/statusline.sh"
   },
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true,
-    "pin-actions@intility-claude-plugins": true,
+    "pin-actions@intility-claude-plugins": false,
     "caveman@caveman": true,
-    "dexter-lsp@claude-elixir-developer": true,
+    "dexter-lsp@claude-elixir-developer": false,
     "ponytail@ponytail": true,
-    "elixir-phoenix@oliver-kriska": true,
+    "elixir-phoenix@oliver-kriska": false,
     "intility-dadp-design-companion@intility-claude-plugins": true,
     "mattpocock-skills@claude-plugins-official": true
   },
@@ -155,6 +137,11 @@
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
   "theme": "dark-daltonized",
   "verbose": false
