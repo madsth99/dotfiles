@@ -13,20 +13,10 @@ The `.claude` folder is symlinked to `$HOME/.claude` and contains Claude Code-sp
 ## Setup and Installation Commands
 
 ```bash
-# Install GNU Stow (required for symlink management)
-brew install stow
-
 # Install dotfiles and Claude Code configs in home directory
 cd $HOME/dotfiles
 stow --adopt .
-
-# Clone repository to dotfiles directory
-git clone git@github.com:madsth99/dotfiles.git ~/dotfiles
 ```
-
-## Claude Code Integration
-- The shell configuration includes a `CLAUDECODE` environment variable check
-- Disables zoxide integration when running in Claude Code to prevent conflicts
 
 ## File Management
 
