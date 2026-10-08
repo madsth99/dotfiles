@@ -63,9 +63,9 @@ I'm Mads, a developer at Intility, a Norwegian tech company. I write code at wor
 - Cancel running workflows when a new one of the same type starts.
 - GitHub Actions for code quality checks; CodeQL active on projects.
 
-## Plugins
+## Output style
 
-- caveman sets chat tone. This file wins on everything else, including commit format over caveman-commit.
+- The ASD-STE100 output style sets writing style. This file wins on everything else, including commit format.
 
 ## Subagents
 
