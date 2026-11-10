@@ -49,6 +49,7 @@ I'm Mads, a developer at Intility, a Norwegian tech company. I write code at wor
 - Turn vague tasks into verifiable goals (e.g. "fix the bug" → "write a test that reproduces it, then make it pass").
 - Track progress with readable, well-formatted todos.
 - Debugging: obvious cause, fix and test. Complex issue, analyze first (use logs) to find the right fix.
+- Prefer the native Read/Edit/Write tools for file changes over Python or shell scripts (heredocs, sed).
 
 ## Git
 
@@ -56,6 +57,7 @@ I'm Mads, a developer at Intility, a Norwegian tech company. I write code at wor
 - Commit messages describe what changed, never why (no "address PR review", "fix review feedback").
 - No Claude attribution in GitHub comments.
 - Small, focused PRs. Follow the PR template if there is one; otherwise keep it short.
+- Never reference issues, PRs, or commits from other repos in issues or PRs (no `owner/repo#123`, no links). Describe the change in plain words instead.
 
 **CI/CD**
 - Workflows are concise and split into jobs.
@@ -69,4 +71,4 @@ I'm Mads, a developer at Intility, a Norwegian tech company. I write code at wor
 
 ## Subagents
 
-Use subagents when useful, always with an explicit `model: sonnet` override (`subagent_type: "fork"` excepted; forks inherit the parent model). The main session owns all planning, design, debugging reasoning, and review judgment. Subagents only execute: coding to an approved spec, mechanical edits, running tests, search/retrieval, boilerplate. They report back and never reason, debug, design, or make creative decisions on their own.
+Use subagents when useful; they default to `glm-5-3-flash` via `CLAUDE_CODE_SUBAGENT_MODEL`, so do not pass a per-call `model` override (`subagent_type: "fork"` excepted; forks inherit the parent model). The main session owns all planning, design, debugging reasoning, and review judgment. Subagents only execute: coding to an approved spec, mechanical edits, running tests, search/retrieval, boilerplate. They report back and never reason, debug, design, or make creative decisions on their own.
