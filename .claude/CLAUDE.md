@@ -9,7 +9,6 @@ I'm Mads, a developer at Intility, a Norwegian tech company. I write code at wor
 - Raise potential security issues proactively; ask before proceeding when unsure.
 - Confirm before any destructive action.
 - Questions are read-only. If my prompt is a question and I haven't asked for a change, answer it. If a change is obvious and trivial, offer it; don't make it.
-- Never commit without asking me first.
 - Never save memory files without asking. Show me the exact content first.
 - Never create, remove, or switch worktrees yourself: no `wt`, no `git worktree add/remove`, no built-in worktree tools or worktree skills. If a task needs one, stop and ask me to create it, naming the branch. Then work inside `.worktrees/<name>/` (branch prefix stripped: `feat/audit-log` becomes `.worktrees/audit-log/`).
 - Never switch branches in the main checkout. Commit on `main` only when I explicitly say so.
