@@ -7,3 +7,5 @@ CLAUDE.local.md
 
 # Local secrets
 .zshrc.local
+
+**/.claude/settings.local.json
