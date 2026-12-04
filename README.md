@@ -44,6 +44,7 @@ stow --adopt .
 - `.config/gh/` - GitHub CLI
 - `.gitconfig` - Git configuration
 - `.claude/` - Claude Code commands and settings
+- `.config/rex/` - Rex terminal multiplexer
 
 ## Adding New Dotfiles
 
