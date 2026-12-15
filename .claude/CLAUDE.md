@@ -52,7 +52,7 @@ I'm Mads, a developer at Intility, a Norwegian tech company. I write code at wor
 
 ## Git
 
-- Conventional commits with gitmoji, subject 50 chars or less: `feat: ✨ add monitoring endpoint`, `fix: 🐛 resolve null reference`.
+- Conventional commits, subject 50 chars or less: `feat: add monitoring endpoint`, `fix: resolve null reference`.
 - Commit messages describe what changed, never why (no "address PR review", "fix review feedback").
 - No Claude attribution in GitHub comments.
 - Small, focused PRs. Follow the PR template if there is one; otherwise keep it short.
