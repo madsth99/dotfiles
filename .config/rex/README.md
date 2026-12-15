@@ -12,7 +12,8 @@ must be set by hand on a new machine:
 4. Settings > Developer: turn on Developer Mode, then enable the Advanced
    appearance experimental feature.
 5. Settings > Interface > Override Window Appearance: Window transparency 40,
-   Background blur 50.
+   Background blur 50. Turn off "Use system appearance when inactive", or the
+   theme reverts to the system look whenever another app has focus.
 
 Remote Control and Developer Mode can be turned off afterwards, but the
 transparency and blur settings stay visible only while Developer Mode is on.
