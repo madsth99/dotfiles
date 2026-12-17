@@ -70,4 +70,4 @@ I'm Mads, a developer at Intility, a Norwegian tech company. I write code at wor
 
 ## Subagents
 
-Use subagents when useful; they default to `glm-5-3-flash` via `CLAUDE_CODE_SUBAGENT_MODEL`, so do not pass a per-call `model` override (`subagent_type: "fork"` excepted; forks inherit the parent model). The main session owns all planning, design, debugging reasoning, and review judgment. Subagents only execute: coding to an approved spec, mechanical edits, running tests, search/retrieval, boilerplate. They report back and never reason, debug, design, or make creative decisions on their own.
+Use subagents when useful; they default to the model set in `CLAUDE_CODE_SUBAGENT_MODEL`, so do not pass a per-call `model` override (`subagent_type: "fork"` excepted; forks inherit the parent model). The main session owns all planning, design, debugging reasoning, and review judgment. Subagents only execute: coding to an approved spec, mechanical edits, running tests, search/retrieval, boilerplate. They report back and never reason, debug, design, or make creative decisions on their own.
