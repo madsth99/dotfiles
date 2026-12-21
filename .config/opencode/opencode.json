@@ -4,7 +4,7 @@
     "@dietrichgebert/ponytail",
     "superpowers@git+https://github.com/obra/superpowers.git"
   ],
-  "model": "intility/glm-5-3",
+  "model": "intility/deepseek-v4-1-flash",
   "provider": {
     "intility": {
       "npm": "@ai-sdk/openai-compatible",
@@ -20,7 +20,7 @@
         "deepseek-v4-1-flash": {
           "name": "DeepSeek V4.1 Flash",
           "options": { 
-            "reasoningEffort": "high" }
+            "reasoningEffort": "max" }
         }
       }
     }
@@ -104,6 +104,7 @@
       "gh pr list *": "allow",
       "gh pr view *": "allow",
       "gh run view *": "allow",
+      "gh stack view *": "allow",
       "gh api *": "ask",
       "gh auth *": "ask",
       "just check *": "allow",

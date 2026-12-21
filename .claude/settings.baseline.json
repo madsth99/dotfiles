@@ -25,6 +25,7 @@
       "Bash(gh issue view:*)",
       "Bash(gh issue list:*)",
       "Bash(gh repo view:*)",
+      "Bash(gh stack view:*)",
       "Bash(ls:*)",
       "Bash(cat:*)",
       "Bash(head:*)",
